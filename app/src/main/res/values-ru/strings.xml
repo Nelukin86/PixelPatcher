@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixelPatcher</string>
+
+    <!-- Навигация -->
+    <string name="nav_dashboard">Обзор</string>
+    <string name="nav_diagnostics">Диагностика</string>
+    <string name="nav_apn">APN</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Общие действия и статусы -->
+    <string name="action_continue">Далее</string>
+    <string name="action_back">Назад</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_reset">Сбросить</string>
+    <string name="status_ok">Готово</string>
+    <string name="status_limited">Ограничено</string>
+    <string name="bridge_connected_short">Доступ есть</string>
+    <string name="bridge_disconnected_short">Нет доступа</string>
+    <string name="cd_more_patch_options">Дополнительные действия настройки</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_step_counter">Шаг %1$d из %2$d</string>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_finish">Перейти к обзору</string>
+    <string name="onboarding_welcome_title">Связь на Pixel без ограничений</string>
+    <string name="onboarding_welcome_body">Включите VoLTE, VoWiFi, 5G SA/NSA, EVS HD+ Voice и корректные IMS APN на Google Pixel без Root-прав.</string>
+    <string name="onboarding_highlights_section">Возможности PixelPatcher</string>
+    <string name="onboarding_highlight_1_title">Всё в одном без Root</string>
+    <string name="onboarding_highlight_1_desc">Объединяет настройку CarrierConfig и запись постоянных IMS/XCAP APN в telephony.db.</string>
+    <string name="onboarding_highlight_2_title">«Живой тест» по 4 слоям</string>
+    <string name="onboarding_highlight_2_desc">Проверяет CarrierConfig, стек IMS, APN и SIP-ответы оператора простым языком.</string>
+    <string name="onboarding_highlight_3_title">Безопасно и обратимо</string>
+    <string name="onboarding_highlight_3_desc">Автоматический JSON-бэкап APN, сброс к стоку в 1 тап и работа полностью оффлайн.</string>
+
+    <string name="onboarding_access_title">Выберите способ доступа</string>
+    <string name="onboarding_access_body">Приложение использует локальные права shell (UID 2000), не меняет системный раздел и не мешает Google Wallet и банкам.</string>
+    <string name="onboarding_backend_section">Транспорт привилегий</string>
+    <string name="backend_wireless_adb_title">Встроенная отладка по Wi-Fi</string>
+    <string name="backend_wireless_adb_desc">Локальное подключение 127.0.0.1 без установки Shizuku.</string>
+    <string name="backend_wireless_adb_adapter_desc">Подключаемый loopback-адаптер (127.0.0.1). Не включён в эту сборку ради отсутствия INTERNET и 16 КБ-совместимости.</string>
+    <string name="backend_shizuku_title">Shizuku / Shizuku-Next / Sui</string>
+    <string name="backend_shizuku_desc">Рекомендуется. Боевой AIDL UserService (UID 2000) с делегацией прав для Android 16 QPR2+ / 17 и без разрешения INTERNET.</string>
+
+    <string name="onboarding_shortcuts_section">Быстрые системные экраны</string>
+    <string name="onboarding_open_shizuku">Открыть Shizuku</string>
+    <string name="onboarding_open_shizuku_desc">Запустите сервис Shizuku / Shizuku-Next или выдайте доступ PixelPatcher</string>
+    <string name="onboarding_open_dev_settings">Для разработчиков</string>
+    <string name="onboarding_open_dev_settings_desc">Включите «Отладку по Wi-Fi» и выполните разовое сопряжение</string>
+    <string name="onboarding_open_sim_settings">Настройки SIM и сети</string>
+    <string name="onboarding_open_sim_settings_desc">Проверьте тумблеры VoLTE и звонков по Wi-Fi после настройки</string>
+
+    <string name="onboarding_verify_title">Проверка готовности</string>
+    <string name="onboarding_verify_body">Выполняем самодиагностику доступа к CarrierConfig, базе APN и радио-логам.</string>
+    <string name="onboarding_verifying_title">Проверяем системный мост</string>
+    <string name="onboarding_verifying_subtitle">Опрашиваем доступность скрытых API и команд shell...</string>
+    <string name="onboarding_ready_headline">Всё готово к работе</string>
+    <string name="onboarding_capabilities_section">Самодиагностика доступа</string>
+    <string name="cap_carrier_config">ICarrierConfigLoader.overrideConfig</string>
+    <string name="cap_shell_delegation">Делегация прав shell (Android 16/17)</string>
+    <string name="cap_telephony_db">Доступ к telephony.db и APN</string>
+    <string name="cap_dumpsys">Чтение dumpsys carrier_config / phone</string>
+    <string name="cap_radio_log">Чтение logcat -b radio (SIP-логи)</string>
+    <string name="onboarding_recheck_button">Повторить проверку</string>
+
+    <!-- Привилегии и Smoke-тест -->
+    <string name="privilege_perm_required_title">Требуется разрешение Shizuku</string>
+    <string name="privilege_grant_shizuku">Выдать доступ Shizuku</string>
+    <string name="privilege_perm_short">Нужен доступ</string>
+    <string name="privilege_unavailable_title">Бэкенд недоступен</string>
+    <string name="privilege_unavailable_short">Недоступен</string>
+    <string name="privilege_unavailable_fallback">Не удалось подключиться к системному мосту.</string>
+    <string name="settings_bridge_status_title">Статус активного моста</string>
+    <string name="settings_bridge_caps_summary">UID %1$d • Делегация: %2$s • CarrierConfig: %3$s</string>
+    <string name="settings_bridge_disconnected_hint">Мост отключён. Нажмите «Переподключить» для запуска Shizuku UserService.</string>
+    <string name="settings_bridge_reconnect">Переподключить</string>
+
+    <string name="smoke_test_title">Живой Smoke-тест моста</string>
+    <string name="smoke_test_desc">Читает getprop ro.build.fingerprint, dumpsys isub и dumpsys carrier_config через активный мост (PII скрыт)</string>
+    <string name="smoke_test_running_title">Выполняем живые shell-пробы</string>
+    <string name="smoke_test_running_desc">Читаем Build fingerprint, isub и carrier_config...</string>
+    <string name="smoke_test_run_button">Запустить Smoke-тест</string>
+    <string name="smoke_test_rerun_button">Повторить Smoke-тест</string>
+
+    <!-- Обзор (Dashboard) -->
+    <string name="dashboard_subtitle">Настройка IMS и APN без Root</string>
+    <string name="dashboard_no_sim_title">Подключите Shizuku для чтения SIM</string>
+    <string name="dashboard_no_sim_desc">Запустите Shizuku / Sui и выдайте доступ, чтобы PixelPatcher считал активные SIM-карты, ключи CarrierConfig и таблицу APN.</string>
+    <string name="dashboard_connect_refresh">Подключить и обновить</string>
+    <string name="apn_empty_title">Список APN ещё не загружен</string>
+    <string name="apn_empty_desc">Подключите Shizuku и нажмите ниже для аудита content://telephony/carriers.</string>
+    <string name="status_native_headline">Нативный VoLTE уже работает</string>
+    <string name="status_native_desc">На SIM %1$s VoLTE поддерживается штатно. Патч не обязателен — вмешивайтесь только при желании включить доп. опции.</string>
+    <string name="status_patched_headline">Связь и IMS настроены</string>
+    <string name="status_patched_desc">Пресет PixelPatcher активен для %1$s (%2$s). Запустите «Живой тест», чтобы убедиться в ответе SIP 200 OK.</string>
+    <string name="status_restricted_headline">Обнаружено ограничение региона</string>
+    <string name="status_restricted_desc">Google блокирует VoLTE/VoWiFi для %1$s (%2$s) по умолчанию. Нажмите ниже для автоматической настройки.</string>
+    <string name="dashboard_run_live_test">Запустить «Живой тест»</string>
+    <string name="dashboard_action_one_tap">Настроить связь в 1 тап</string>
+    <string name="dashboard_action_reapply_preset">Переприменить пресет</string>
+    <string name="dashboard_action_verify_or_enhance">Улучшить профиль</string>
+    <string name="dashboard_menu_ims_only">Только IMS (CarrierConfig)</string>
+    <string name="dashboard_menu_apn_only">Только APN (IMS / XCAP)</string>
+    <string name="dashboard_menu_soft_restart">Мягкий перезапуск IMS</string>
+    <string name="dashboard_menu_reset_stock">Сбросить к стоку</string>
+
+    <string name="dashboard_features_section">Функции связи</string>
+    <string name="feature_volte_title">VoLTE (звонки по 4G)</string>
+    <string name="feature_volte_desc">Чёткий голос по LTE без сброса сети в 3G/2G</string>
+    <string name="feature_vowifi_title">VoWiFi и роуминг</string>
+    <string name="feature_vowifi_desc">Звонки и SMS по Wi-Fi с безопасным SIP MSS (1350)</string>
+    <string name="feature_5g_vonr_title">5G SA/NSA и VoNR</string>
+    <string name="feature_5g_vonr_desc">Поддержка 5G Standalone и голоса в сетях 5G</string>
+    <string name="feature_backup_calling_title">Backup Calling (Dual SIM)</string>
+    <string name="feature_backup_calling_desc">Кросс-SIM вызовы через мобильный интернет второй SIM</string>
+    <string name="feature_evs_title">3GPP EVS (HD+ Voice)</string>
+    <string name="feature_evs_desc">Сверхширокополосный кодек голоса при поддержке оператором</string>
+    <string name="feature_ut_xcap_title">UT / XCAP по 4G</string>
+    <string name="feature_ut_xcap_desc">Переадресация и ожидание вызова без перехода в 3G</string>
+
+    <string name="dashboard_expert_section">Экспертные параметры</string>
+    <string name="expert_sip_ua_title">Профиль SIP User-Agent</string>
+    <string name="expert_sip_ua_desc">Подмена профиля (Shannon / Galaxy S26) для сетей, режущих Pixel по модели</string>
+    <string name="sip_ua_stock">Сток Pixel</string>
+    <string name="sip_ua_s26">Shannon S26</string>
+    <string name="expert_carrier_keys_title">Ключи CarrierConfig</string>
+    <string name="expert_carrier_keys_count">Активно %1$d переопределённых ключей</string>
+
+    <!-- Диагностика -->
+    <string name="diagnostics_title">Живой тест</string>
+    <string name="diagnostics_subtitle">Двухфазная проверка VoWiFi (IWLAN) и VoLTE (WWAN)</string>
+    <string name="diagnostics_airplane_cycle_title">Короткий авиарежим (4 сек)</string>
+    <string name="diagnostics_airplane_cycle_desc">В Фазе B сбрасывает кэш отказов модема для свежего цикла LTE PDN и SIP REGISTER</string>
+    <string name="diagnostics_run_button">Запустить тест</string>
+    <string name="diagnostics_rerun_button">Повторить тест</string>
+    <string name="diagnostics_running">Идёт двухфазный тест IMS...</string>
+    <string name="diagnostics_verdict_label">Вердикт</string>
+    <string name="diagnostics_copy_redacted">Скопировать отчёт (без личных данных)</string>
+    <string name="diagnostics_report_copied">Обезличенный отчёт скопирован в буфер обмена</string>
+    <string name="diagnostics_pipeline_section">Этапы проверки</string>
+    <string name="stage_carrier_config">CarrierConfig</string>
+    <string name="stage_carrier_config_hint">Проверка ключей VoLTE, VoWiFi и Cross-SIM</string>
+    <string name="stage_ims_stack">Стек IMS</string>
+    <string name="stage_ims_stack_hint">Проверка привязки ImsService и MmTelCapabilities</string>
+    <string name="stage_phase_a_vowifi">Фаза A: VoWiFi (IWLAN)</string>
+    <string name="stage_phase_a_vowifi_hint">Проверка IWLAN PDN, ePDG и SIP без отключения Wi-Fi</string>
+    <string name="stage_phase_b_volte">Фаза B: VoLTE (WWAN / 4G)</string>
+    <string name="stage_phase_b_volte_hint">Проверка сотового LTE IMS PDN, VoPS и SIP с чистым логом</string>
+    <string name="phase_progress_carrier_config">1/4 • Проверка CarrierConfig...</string>
+    <string name="phase_progress_ims_stack">2/4 • Проверка стека IMS...</string>
+    <string name="phase_progress_vowifi">3/4 • Фаза A: Проверка VoWiFi (IWLAN)...</string>
+    <string name="phase_progress_volte">4/4 • Фаза B: Проверка VoLTE (WWAN)...</string>
+    <string name="phase_progress_restoring">Восстановление исходных настроек VoWiFi...</string>
+    <string name="verdict_transport_vowifi">VoWiFi</string>
+    <string name="verdict_transport_volte">VoLTE</string>
+    <string name="stage_status_pending">Ожидает</string>
+    <string name="stage_status_running">Идёт</string>
+    <string name="stage_status_passed">ОК</string>
+    <string name="stage_status_warning">Внимание</string>
+    <string name="stage_status_failed">Ошибка</string>
+    <string name="stage_status_skipped">Пропущено</string>
+
+    <!-- APN Тюнер -->
+    <string name="apn_title">APN Тюнер</string>
+    <string name="apn_subtitle">Аудит и настройка IMS / XCAP в telephony.db</string>
+    <string name="apn_audit_healthy_title">IMS и XCAP APN настроены верно</string>
+    <string name="apn_audit_issues_title">Найдено проблем APN: %1$d</string>
+    <string name="apn_backup_ready">JSON-бэкап готов</string>
+    <string name="apn_repair_button">Починить APN</string>
+    <string name="apn_restore_button">Откатить</string>
+    <string name="apn_list_section">Профили APN на SIM</string>
+    <string name="apn_tap_to_edit">Нажмите для правки</string>
+    <string name="apn_readonly_badge">Только чтение</string>
+    <string name="apn_editor_title">Правка %1$s</string>
+    <string name="apn_editor_unlock_readonly">Снять защиту read_only (user_editable = 1)</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_subtitle">Режим интерфейса, доступ и безопасность</string>
+    <string name="settings_section_interface">Интерфейс</string>
+    <string name="settings_expert_mode_title">Режим эксперта</string>
+    <string name="settings_expert_mode_desc">Открывает ключи CarrierConfig, редактор APN, подмену SIP UA и сырые логи</string>
+    <string name="settings_dynamic_color_title">Динамические цвета (Monet)</string>
+    <string name="settings_dynamic_color_desc">Подстраивает палитру Material 3 Expressive под обои вашего Pixel</string>
+    <string name="settings_section_privilege">Слой привилегий</string>
+    <string name="settings_reopen_wizard_title">Мастер подключения</string>
+    <string name="settings_reopen_wizard_desc">Повторно открыть пошаговую настройку Wireless Debugging / Shizuku</string>
+    <string name="settings_section_watchdog">Watchdog и автономность</string>
+    <string name="settings_auto_reapply_title">Автовосстановление после ребута / OTA</string>
+    <string name="settings_auto_reapply_desc">Отслеживает перезагрузку и смену Build.FINGERPRINT для возврата патча</string>
+    <string name="settings_soft_restart_airplane_title">Перезапуск IMS через авиарежим</string>
+    <string name="settings_soft_restart_airplane_desc">Коротко переподключать сеть при мягком перезапуске IMS</string>
+    <string name="settings_section_safety">Безопасность и приватность</string>
+    <string name="settings_reset_all_title">Сбросить все SIM к стоку</string>
+    <string name="settings_reset_all_desc">Удалить переопределения CarrierConfig и восстановить бэкапы APN</string>
+    <string name="settings_privacy_offline_title">Оффлайн и приватность</string>
+    <string name="settings_privacy_offline_desc">Без разрешения INTERNET. При экспорте отчётов IMEI, IMSI, ICCID, номера и IP всегда маскируются.</string>
+
+    <string name="dialog_reset_title">Сбросить все SIM к стоку?</string>
+    <string name="dialog_reset_body">Все переопределения CarrierConfig будут очищены, а исходные APN восстановлены из JSON-бэкапа.</string>
+
+    <!-- Watchdog (Перезагрузка и OTA) -->
+    <string name="watchdog_channel_name">Watchdog (ребут и OTA)</string>
+    <string name="watchdog_channel_desc">Уведомления при сбросе настроек CarrierConfig после перезагрузки или обновления Android</string>
+    <string name="watchdog_notif_restored_title">PixelPatcher восстановил профиль IMS</string>
+    <string name="watchdog_notif_restored_body">Автоматически переприменён пресет для %1$d SIM после перезагрузки/OTA.</string>
+    <string name="watchdog_notif_ota_title">Обнаружено обновление Android</string>
+    <string name="watchdog_notif_reboot_title">Патч IMS сбросился после перезагрузки</string>
+    <string name="watchdog_notif_action_body">Откройте PixelPatcher и нажмите «Восстановить», чтобы вернуть VoLTE, VoWiFi и 5G.</string>
+    <string name="watchdog_banner_ota_title">Система обновилась (OTA)</string>
+    <string name="watchdog_banner_ota_body">Изменился Build.FINGERPRINT. Нажмите ниже, чтобы переприменить профиль IMS и APN для %1$d SIM.</string>
+    <string name="watchdog_banner_reboot_title">Патч сброшен после ребута</string>
+    <string name="watchdog_banner_reboot_body">Android очистил временные ключи CarrierConfig на %1$d SIM. Восстановите в один тап.</string>
+    <string name="watchdog_banner_restore_action">Восстановить</string>
+    <string name="watchdog_banner_dismiss">Скрыть</string>
+
+    <!-- Режим эксперта: Редактор CarrierConfig и Живой radio-лог -->
+    <string name="expert_filter_all">Все</string>
+    <string name="expert_cc_editor_title">Редактор CarrierConfig</string>
+    <string name="expert_cc_editor_entry_desc">Поиск, просмотр и ручная правка всех ключей AOSP CarrierConfig для каждой SIM</string>
+    <string name="expert_cc_editor_stats">Ключей: %1$d • изменено: %2$d</string>
+    <string name="expert_cc_search_hint">Поиск ключа или значения (volte, nr, wfc)...</string>
+    <string name="expert_cc_filter_overridden">Изменённые</string>
+    <string name="expert_cc_filter_ims">IMS / VoLTE</string>
+    <string name="expert_cc_filter_5g">5G / NR</string>
+    <string name="expert_cc_filter_wfc">Wi-Fi / WFC</string>
+    <string name="expert_cc_empty">Ключи по фильтру не найдены. Подключите Shizuku и нажмите обновить.</string>
+    <string name="expert_cc_add_key">Добавить ключ</string>
+    <string name="expert_cc_overridden_badge">Патч</string>
+    <string name="expert_cc_stock_value">Сток: %1$s</string>
+    <string name="expert_cc_add_dialog_title">Новое переопределение CarrierConfig</string>
+    <string name="expert_cc_edit_dialog_title">Правка ключа CarrierConfig</string>
+    <string name="expert_cc_key_label">Имя ключа</string>
+    <string name="expert_cc_value_label">Значение</string>
+    <string name="expert_cc_revert_key">Вернуть ключ к стоку</string>
+
+    <string name="expert_radio_log_title">Живой radio-лог</string>
+    <string name="expert_radio_log_entry_desc">Фильтрация logcat -b radio (IMS, SIP, PDN, IWLAN) с маскированием личных данных</string>
+    <string name="expert_radio_log_stats">Показано %1$d из %2$d строк</string>
+    <string name="expert_radio_search_hint">Фильтр radio-лога (SIP, 403, P-CSCF)...</string>
+    <string name="expert_radio_filter_errors">Ошибки</string>
+    <string name="expert_radio_auto_refresh">Авто (3с)</string>
+    <string name="expert_radio_pii_badge">PII скрыт</string>
+    <string name="expert_radio_empty">Подходящих строк radio-лога пока нет. Подключите Shizuku или смените фильтр.</string>
+    <string name="expert_radio_log_copied">Обезличенный radio-лог скопирован в буфер обмена</string>
+
+    <!-- Снекбары и статусы операций -->
+    <string name="msg_patch_full_done">%1$s: IMS и APN настроены</string>
+    <string name="msg_patch_ims_done">%1$s: CarrierConfig применён</string>
+    <string name="msg_patch_apn_done">%1$s: IMS и XCAP APN обновлены</string>
+    <string name="msg_patch_reset_done">%1$s: сброшено к стоку</string>
+    <string name="msg_patch_failed">Ошибка применения патча</string>
+    <string name="msg_feature_update_failed">Не удалось обновить функцию</string>
+    <string name="msg_sip_ua_update_failed">Не удалось обновить SIP User-Agent</string>
+    <string name="msg_ims_restarting_title">Перезапуск IMS</string>
+    <string name="msg_ims_restarting_detail">Обновление регистрации модема...</string>
+    <string name="msg_ims_restarted">Стек IMS перезапущен</string>
+    <string name="msg_ims_restart_failed">Не удалось перезапустить IMS</string>
+    <string name="msg_sim_read_failed">Не удалось прочитать состояние SIM</string>
+    <string name="msg_watchdog_restoring_detail">Восстановление профилей CarrierConfig и IMS APN...</string>
+    <string name="msg_watchdog_restored">Watchdog восстановил профили для %1$d SIM</string>
+    <string name="msg_watchdog_restore_failed">Не удалось восстановить профиль</string>
+
+    <string name="msg_apn_repaired">IMS и XCAP APN настроены (JSON-бэкап сохранён)</string>
+    <string name="msg_apn_repair_failed">Ошибка настройки APN</string>
+    <string name="msg_apn_restored">Исходные APN восстановлены из бэкапа</string>
+    <string name="msg_apn_restore_failed">Не удалось восстановить бэкап APN</string>
+    <string name="msg_apn_saved">APN «%1$s» сохранён</string>
+    <string name="msg_apn_save_failed">Не удалось сохранить APN</string>
+    <string name="msg_refresh_failed">Не удалось обновить данные</string>
+
+    <string name="msg_reset_all_done">Все SIM сброшены к стоковому состоянию</string>
+    <string name="msg_reset_all_failed">Ошибка сброса настроек</string>
+    <string name="msg_diag_error_headline">Ошибка диагностики</string>
+    <string name="msg_diag_error_action">Переподключите Shizuku в «Настройках» и повторите тест.</string>
+    <string name="msg_cc_overrides_cleared">Переопределения CarrierConfig очищены</string>
+    <string name="msg_cc_nested_bundle_hint">Вложенные ключи PersistableBundle управляются тумблерами на экране «Обзор»</string>
+</resources>

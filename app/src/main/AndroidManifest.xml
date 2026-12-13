@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Offline-by-default guardrail:
+        No network permissions are requested in this build because Wireless Debugging
+        is isolated behind an optional pluggable adapter (LocalAdbTransport) without
+        bundled native SPAKE2 binaries. Shizuku / Sui communicate strictly via local IPC Binder.
+    -->
+
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Package visibility for official Shizuku, Shizuku-Next, and community forks -->
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="moe.shizuku.manager" />
+        <package android:name="io.github.vvb2060.shizuku" />
+        <package android:name="com.shizuku.next" />
+        <intent>
+            <action android:name="moe.shizuku.privileged.api.action.SHOW_MANAGER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".PixelPatcherApplication"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PixelPatcher">
+
+        <meta-data
+            android:name="moe.shizuku.client.V3_SUPPORT"
+            android:value="true" />
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".watchdog.BootWatchdogReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+    <!-- In-process instrumentation runner (INSTR_FLAG_NO_RESTART) for Android 16 QPR2+ / 17 CarrierConfig delegation -->
+    <instrumentation
+        android:name="com.pixelpatcher.core.telephony.ims.PixelInstrumentation"
+        android:targetPackage="${applicationId}" />
+</manifest>

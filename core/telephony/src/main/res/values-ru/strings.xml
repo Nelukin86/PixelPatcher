@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tel_progress_reset_title">Сброс к стоку</string>
+    <string name="tel_progress_reset_detail">Очищаем CarrierConfig и восстанавливаем APN из бэкапа</string>
+    <string name="tel_progress_done_title">Готово</string>
+    <string name="tel_progress_done_detail">Заводские настройки восстановлены</string>
+    <string name="tel_progress_cc_title">Применяем CarrierConfig</string>
+    <string name="tel_progress_cc_detail">Пресет %1$s: VoLTE, VoWiFi, 5G SA/NSA, EVS и opt-in</string>
+    <string name="tel_progress_apn_title">Настройка IMS и XCAP APN</string>
+    <string name="tel_progress_apn_detail">Сохраняем JSON-бэкап и записываем IPV4V6 + LTE|IWLAN|NR + MTU %1$d</string>
+    <string name="tel_progress_verify_title">Проверка состояния</string>
+    <string name="tel_progress_verify_detail">Обновляем статус SIM и аудит APN</string>
+    <string name="tel_apn_read_title">Чтение APN</string>
+    <string name="tel_apn_read_detail">Проверяем content://telephony/carriers для %1$s</string>
+    <string name="tel_apn_backup_title">Сохранение JSON-бэкапа</string>
+    <string name="tel_apn_backup_detail">Фиксируем исходные APN для отката в 1 тап</string>
+    <string name="tel_apn_tune_title">Тюнинг IMS и XCAP APN</string>
+    <string name="tel_apn_tune_detail">Записываем IPV4V6, LTE|IWLAN|NR (663552) и MTU %1$d</string>
+    <string name="tel_apn_verify_title">Проверка APN</string>
+    <string name="tel_apn_verify_detail">Повторно читаем записи telephony.db</string>
+</resources>

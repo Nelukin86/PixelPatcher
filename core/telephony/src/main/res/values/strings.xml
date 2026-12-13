@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tel_progress_reset_title">Resetting</string>
+    <string name="tel_progress_reset_detail">Clearing CarrierConfig overrides &amp; restoring APNs</string>
+    <string name="tel_progress_done_title">Done</string>
+    <string name="tel_progress_done_detail">Stock configuration restored</string>
+    <string name="tel_progress_cc_title">Applying CarrierConfig</string>
+    <string name="tel_progress_cc_detail">Preset %1$s: VoLTE, VoWiFi, 5G SA/NSA, EVS &amp; Persistent opt-in</string>
+    <string name="tel_progress_apn_title">Provisioning IMS &amp; XCAP APNs</string>
+    <string name="tel_progress_apn_detail">Saving JSON backup and writing IPV4V6 + LTE|IWLAN|NR + MTU %1$d</string>
+    <string name="tel_progress_verify_title">Verifying state</string>
+    <string name="tel_progress_verify_detail">Reloading active SIM &amp; APN audit</string>
+    <string name="tel_apn_read_title">Reading APNs</string>
+    <string name="tel_apn_read_detail">Auditing content://telephony/carriers for %1$s</string>
+    <string name="tel_apn_backup_title">Saving JSON backup</string>
+    <string name="tel_apn_backup_detail">Preserving original stock APNs for 1-tap rollback</string>
+    <string name="tel_apn_tune_title">Tuning IMS &amp; XCAP APNs</string>
+    <string name="tel_apn_tune_detail">Applying IPV4V6, LTE|IWLAN|NR (663552) &amp; MTU %1$d</string>
+    <string name="tel_apn_verify_title">Verifying APNs</string>
+    <string name="tel_apn_verify_detail">Re-reading telephony.db carriers</string>
+</resources>

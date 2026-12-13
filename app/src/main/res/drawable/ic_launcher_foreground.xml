@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!--
+        Google Material / Pixel Adaptive Icon foreground.
+        - Vertical 3:4 chamfered SIM body (31dp x 41dp) with crisp 45-degree top-right notch.
+        - Material Symbols sim_card 6-element staggered contact pattern (3 cols x 2 rows, 3.6dp width, 3.4dp symmetric gaps, 6.7dp equal left/right/bottom margins).
+        - Two radiating Teal/Green signal arcs from the top-right notch.
+        - Centered optically inside the 66dp x 66dp safe zone (max radius 29.8dp <= 33dp).
+    -->
+
+    <!-- Vertical 3:4 SIM card silhouette with 45-degree top-right bevel (Google Blue) -->
+    <path
+        android:fillColor="#1A73E8"
+        android:pathData="M37.2,36.5 H50.9 Q52,36.5 52.8,37.3 L63.2,47.7 Q64,48.5 64,49.6 V73.3 A4.2,4.2 0 0,1 59.8,77.5 H37.2 A4.2,4.2 0 0,1 33,73.3 V40.7 A4.2,4.2 0 0,1 37.2,36.5 Z" />
+
+    <!-- Material Symbols sim_card staggered 6-element contacts (3 columns x 2 rows) -->
+    <!-- Left column: vertical rounded pill (top) + dot (bottom) -->
+    <!-- Center column: dot (top) + vertical rounded pill (bottom) -->
+    <!-- Right column: vertical rounded pill (top) + dot (bottom) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M39.7,54 A1.8,1.8 0 0,1 43.3,54 V62 A1.8,1.8 0 0,1 39.7,62 Z M39.7,69 A1.8,1.8 0 1,0 43.3,69 A1.8,1.8 0 1,0 39.7,69 Z M46.7,54 A1.8,1.8 0 1,0 50.3,54 A1.8,1.8 0 1,0 46.7,54 Z M46.7,61 A1.8,1.8 0 0,1 50.3,61 V69 A1.8,1.8 0 0,1 46.7,69 Z M53.7,54 A1.8,1.8 0 0,1 57.3,54 V62 A1.8,1.8 0 0,1 53.7,62 Z M53.7,69 A1.8,1.8 0 1,0 57.3,69 A1.8,1.8 0 1,0 53.7,69 Z" />
+
+    <!-- Inner unlocked signal wave (Google Teal) -->
+    <path
+        android:pathData="M56.5,34.5 A9.5,9.5 0 0,1 66,44"
+        android:strokeColor="#12B5CB"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.8" />
+
+    <!-- Outer unlocked signal wave (Google Green) -->
+    <path
+        android:pathData="M56.5,28 A16,16 0 0,1 72.5,44"
+        android:strokeColor="#34A853"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.8" />
+</vector>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixelPatcher</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Overview</string>
+    <string name="nav_diagnostics">Live Test</string>
+    <string name="nav_apn">APN</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_reset">Reset</string>
+    <string name="status_ok">Ready</string>
+    <string name="status_limited">Limited</string>
+    <string name="bridge_connected_short">Shell Ready</string>
+    <string name="bridge_disconnected_short">Not Linked</string>
+    <string name="cd_more_patch_options">More configuration actions</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_counter">Step %1$d of %2$d</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_finish">Open Dashboard</string>
+    <string name="onboarding_welcome_title">Unlock Pixel 5G &amp; VoLTE</string>
+    <string name="onboarding_welcome_body">Enable VoLTE, VoWiFi, 5G SA/NSA, EVS HD+ Voice, and healthy IMS APNs on Google Pixel without root access.</string>
+    <string name="onboarding_highlights_section">What PixelPatcher does</string>
+    <string name="onboarding_highlight_1_title">All-in-one without Root</string>
+    <string name="onboarding_highlight_1_desc">Combines CarrierConfig overrides and persistent telephony.db IMS APN provisioning.</string>
+    <string name="onboarding_highlight_2_title">4-Layer Live Diagnostics</string>
+    <string name="onboarding_highlight_2_desc">Checks CarrierConfig, IMS Stack, PDN/APN, and SIP responses in plain language.</string>
+    <string name="onboarding_highlight_3_title">Safe &amp; Reversible</string>
+    <string name="onboarding_highlight_3_desc">Automatic JSON APN backups, one-tap stock reset, and zero internet permission.</string>
+
+    <string name="onboarding_access_title">Choose access mode</string>
+    <string name="onboarding_access_body">PixelPatcher runs with local shell privileges (UID 2000) and never modifies system partitions or breaks Google Wallet.</string>
+    <string name="onboarding_backend_section">Privilege transport</string>
+    <string name="backend_wireless_adb_title">Built-in Wireless Debugging</string>
+    <string name="backend_wireless_adb_desc">Recommended. Connects locally over 127.0.0.1 without installing Shizuku.</string>
+    <string name="backend_wireless_adb_adapter_desc">Pluggable loopback-only (127.0.0.1) adapter. Not bundled in this build to avoid unaligned native SPAKE2 binaries and INTERNET permission.</string>
+    <string name="backend_shizuku_title">Shizuku / Shizuku-Next / Sui</string>
+    <string name="backend_shizuku_desc">Recommended. Uses AIDL UserService (UID 2000) with Android 16 QPR2+ / 17 shell permission delegation and zero INTERNET permission.</string>
+
+    <string name="onboarding_shortcuts_section">Quick system shortcuts</string>
+    <string name="onboarding_open_shizuku">Open Shizuku Manager</string>
+    <string name="onboarding_open_shizuku_desc">Start Shizuku / Shizuku-Next or approve PixelPatcher</string>
+    <string name="onboarding_open_dev_settings">Developer Options</string>
+    <string name="onboarding_open_dev_settings_desc">Enable Wireless Debugging and pair once</string>
+    <string name="onboarding_open_sim_settings">SIM &amp; Network Settings</string>
+    <string name="onboarding_open_sim_settings_desc">Check VoLTE / Wi-Fi Calling toggles after patching</string>
+
+    <string name="onboarding_verify_title">Verify system access</string>
+    <string name="onboarding_verify_body">Running self-diagnostics to verify CarrierConfig, APN storage, and radio log permissions.</string>
+    <string name="onboarding_verifying_title">Checking privilege bridge</string>
+    <string name="onboarding_verifying_subtitle">Probing shell capabilities and hidden API access...</string>
+    <string name="onboarding_ready_headline">Ready to configure</string>
+    <string name="onboarding_capabilities_section">Self-check capabilities</string>
+    <string name="cap_carrier_config">ICarrierConfigLoader.overrideConfig</string>
+    <string name="cap_shell_delegation">IActivityManager shell delegation (Android 16/17)</string>
+    <string name="cap_telephony_db">telephony.db &amp; APN provisioning</string>
+    <string name="cap_dumpsys">dumpsys carrier_config / phone</string>
+    <string name="cap_radio_log">logcat -b radio (SIP analysis)</string>
+    <string name="onboarding_recheck_button">Re-run self-check</string>
+
+    <!-- Privilege & Smoke Test -->
+    <string name="privilege_perm_required_title">Shizuku permission needed</string>
+    <string name="privilege_grant_shizuku">Grant Shizuku Permission</string>
+    <string name="privilege_perm_short">Grant Needed</string>
+    <string name="privilege_unavailable_title">Privilege backend unavailable</string>
+    <string name="privilege_unavailable_short">Unavailable</string>
+    <string name="privilege_unavailable_fallback">Backend could not be initialized on this device.</string>
+    <string name="settings_bridge_status_title">Active Bridge Diagnostics</string>
+    <string name="settings_bridge_caps_summary">UID %1$d • Shell delegation: %2$s • CarrierConfig: %3$s</string>
+    <string name="settings_bridge_disconnected_hint">Bridge is disconnected. Tap Reconnect to bind Shizuku UserService.</string>
+    <string name="settings_bridge_reconnect">Reconnect</string>
+
+    <string name="smoke_test_title">Live Privilege Smoke Test</string>
+    <string name="smoke_test_desc">Runs getprop ro.build.fingerprint, dumpsys isub, and dumpsys carrier_config via active bridge (PII masked)</string>
+    <string name="smoke_test_running_title">Executing live shell probes</string>
+    <string name="smoke_test_running_desc">Reading Build fingerprint, isub, and carrier_config...</string>
+    <string name="smoke_test_run_button">Run Smoke Test</string>
+    <string name="smoke_test_rerun_button">Re-run Smoke Test</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_subtitle">Non-Root IMS &amp; APN Toolkit</string>
+    <string name="dashboard_no_sim_title">Connect Shizuku to read SIMs</string>
+    <string name="dashboard_no_sim_desc">Start Shizuku / Sui and grant access so PixelPatcher can inspect active SIM cards, CarrierConfig overrides, and APNs.</string>
+    <string name="dashboard_connect_refresh">Connect &amp; Refresh</string>
+    <string name="apn_empty_title">APN table not loaded yet</string>
+    <string name="apn_empty_desc">Connect Shizuku and tap below to audit content://telephony/carriers for active SIMs.</string>
+    <string name="status_native_headline">Native VoLTE already active</string>
+    <string name="status_native_desc">%1$s is natively supported on this SIM. No invasive patches are required unless you want extra features.</string>
+    <string name="status_patched_headline">IMS &amp; 5G configured</string>
+    <string name="status_patched_desc">PixelPatcher profile active for %1$s (%2$s). Run Live Test to confirm SIP 200 OK.</string>
+    <string name="status_restricted_headline">Regional restriction detected</string>
+    <string name="status_restricted_desc">Google blocks VoLTE/VoWiFi for %1$s (%2$s) out of the box. Tap below to configure automatically.</string>
+    <string name="dashboard_run_live_test">Run Live Test</string>
+    <string name="dashboard_action_one_tap">Configure in 1 Tap</string>
+    <string name="dashboard_action_reapply_preset">Re-apply Preset</string>
+    <string name="dashboard_action_verify_or_enhance">Enhance Features</string>
+    <string name="dashboard_menu_ims_only">IMS CarrierConfig only</string>
+    <string name="dashboard_menu_apn_only">IMS / XCAP APN only</string>
+    <string name="dashboard_menu_soft_restart">Soft restart IMS stack</string>
+    <string name="dashboard_menu_reset_stock">Reset SIM to stock</string>
+
+    <string name="dashboard_features_section">IMS &amp; Network Features</string>
+    <string name="feature_volte_title">VoLTE (4G Voice)</string>
+    <string name="feature_volte_desc">HD calls over LTE without dropping to 3G/2G</string>
+    <string name="feature_vowifi_title">VoWiFi &amp; Roaming</string>
+    <string name="feature_vowifi_desc">Calls and SMS over Wi-Fi with safe SIP MSS (1350)</string>
+    <string name="feature_5g_vonr_title">5G SA/NSA &amp; VoNR</string>
+    <string name="feature_5g_vonr_desc">Unlock Standalone 5G and Voice over New Radio</string>
+    <string name="feature_backup_calling_title">Dual-SIM Backup Calling</string>
+    <string name="feature_backup_calling_desc">Cross-SIM IMS calls using the second SIM\'s mobile data</string>
+    <string name="feature_evs_title">3GPP EVS (HD+ Voice)</string>
+    <string name="feature_evs_desc">Super-wideband voice codec when supported by carrier</string>
+    <string name="feature_ut_xcap_title">UT / XCAP over 4G</string>
+    <string name="feature_ut_xcap_desc">Call forwarding and call waiting settings over LTE</string>
+
+    <string name="dashboard_expert_section">Expert overrides</string>
+    <string name="expert_sip_ua_title">SIP User-Agent Profile</string>
+    <string name="expert_sip_ua_desc">Optional Shannon / Galaxy S26 profile for carriers blocking Pixel models</string>
+    <string name="sip_ua_stock">Stock Pixel</string>
+    <string name="sip_ua_s26">Shannon S26</string>
+    <string name="expert_carrier_keys_title">Active CarrierConfig keys</string>
+    <string name="expert_carrier_keys_count">%1$d override keys active on this SIM</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Live Test</string>
+    <string name="diagnostics_subtitle">Two-phase VoWiFi (IWLAN) &amp; VoLTE (WWAN) diagnostics</string>
+    <string name="diagnostics_airplane_cycle_title">Cycle Airplane Mode</string>
+    <string name="diagnostics_airplane_cycle_desc">Briefly toggles radio (4s) in Phase B to flush modem backoff &amp; capture fresh LTE PDN/SIP</string>
+    <string name="diagnostics_run_button">Start Live Test</string>
+    <string name="diagnostics_rerun_button">Run Live Test Again</string>
+    <string name="diagnostics_running">Running two-phase IMS test...</string>
+    <string name="diagnostics_verdict_label">Verdict</string>
+    <string name="diagnostics_copy_redacted">Copy report (PII masked)</string>
+    <string name="diagnostics_report_copied">Redacted diagnostic report copied to clipboard</string>
+    <string name="diagnostics_pipeline_section">Diagnostic pipeline</string>
+    <string name="stage_carrier_config">CarrierConfig</string>
+    <string name="stage_carrier_config_hint">Checks applied VoLTE, VoWiFi &amp; Cross-SIM flags</string>
+    <string name="stage_ims_stack">IMS Stack</string>
+    <string name="stage_ims_stack_hint">Checks ImsService binding &amp; MmTelCapabilities</string>
+    <string name="stage_phase_a_vowifi">Phase A: VoWiFi (IWLAN)</string>
+    <string name="stage_phase_a_vowifi_hint">Tests Wi-Fi Calling IWLAN PDN, ePDG &amp; SIP without toggling Wi-Fi</string>
+    <string name="stage_phase_b_volte">Phase B: VoLTE (WWAN / 4G)</string>
+    <string name="stage_phase_b_volte_hint">Tests cellular LTE IMS PDN, VoPS &amp; SIP with isolated radio log</string>
+    <string name="phase_progress_carrier_config">1/4 • Checking CarrierConfig...</string>
+    <string name="phase_progress_ims_stack">2/4 • Inspecting IMS Stack...</string>
+    <string name="phase_progress_vowifi">3/4 • Phase A: Testing VoWiFi (IWLAN)...</string>
+    <string name="phase_progress_volte">4/4 • Phase B: Testing VoLTE (WWAN)...</string>
+    <string name="phase_progress_restoring">Restoring original Wi-Fi Calling settings...</string>
+    <string name="verdict_transport_vowifi">VoWiFi</string>
+    <string name="verdict_transport_volte">VoLTE</string>
+    <string name="stage_status_pending">Idle</string>
+    <string name="stage_status_running">Running</string>
+    <string name="stage_status_passed">OK</string>
+    <string name="stage_status_warning">Warn</string>
+    <string name="stage_status_failed">Fail</string>
+    <string name="stage_status_skipped">Skipped</string>
+
+    <!-- APN Tuner -->
+    <string name="apn_title">APN Tuner</string>
+    <string name="apn_subtitle">IMS / XCAP provisioning &amp; telephony.db audit</string>
+    <string name="apn_audit_healthy_title">IMS &amp; XCAP APNs healthy</string>
+    <string name="apn_audit_issues_title">%1$d APN issues found</string>
+    <string name="apn_backup_ready">JSON Backup Saved</string>
+    <string name="apn_repair_button">Fix APNs</string>
+    <string name="apn_restore_button">Restore</string>
+    <string name="apn_list_section">Detected APN profiles</string>
+    <string name="apn_tap_to_edit">Tap to edit</string>
+    <string name="apn_readonly_badge">Read-only</string>
+    <string name="apn_editor_title">Edit %1$s</string>
+    <string name="apn_editor_unlock_readonly">Unlock read_only (user_editable = 1)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Interface mode, privileges &amp; safety</string>
+    <string name="settings_section_interface">Interface</string>
+    <string name="settings_expert_mode_title">Expert Mode</string>
+    <string name="settings_expert_mode_desc">Unlock CarrierConfig key viewer, APN editor, SIP UA spoofing &amp; raw logs</string>
+    <string name="settings_dynamic_color_title">Dynamic Colors (Monet)</string>
+    <string name="settings_dynamic_color_desc">Adapt Material 3 Expressive palette to your Pixel wallpaper</string>
+    <string name="settings_section_privilege">Privilege Layer</string>
+    <string name="settings_reopen_wizard_title">Setup Wizard</string>
+    <string name="settings_reopen_wizard_desc">Re-open guided Wireless Debugging / Shizuku onboarding</string>
+    <string name="settings_section_watchdog">Watchdog &amp; Persistence</string>
+    <string name="settings_auto_reapply_title">Auto-reapply after Reboot / OTA</string>
+    <string name="settings_auto_reapply_desc">Monitors BOOT_COMPLETED and Build.FINGERPRINT to restore patches</string>
+    <string name="settings_soft_restart_airplane_title">Airplane-Mode IMS Restart</string>
+    <string name="settings_soft_restart_airplane_desc">Use brief airplane cycle when soft-restarting IMS stack</string>
+    <string name="settings_section_safety">Safety &amp; Privacy</string>
+    <string name="settings_reset_all_title">Reset All SIMs to Stock</string>
+    <string name="settings_reset_all_desc">Clear CarrierConfig overrides and restore backed-up APN entries</string>
+    <string name="settings_privacy_offline_title">Offline &amp; Privacy-First</string>
+    <string name="settings_privacy_offline_desc">Zero INTERNET permission. All exported reports mask IMEI, IMSI, ICCID, phone numbers &amp; IPs.</string>
+
+    <string name="dialog_reset_title">Reset all SIMs to stock?</string>
+    <string name="dialog_reset_body">This will clear all CarrierConfig overrides and restore original APN snapshots from backup.</string>
+
+    <!-- Watchdog (Reboot & OTA) -->
+    <string name="watchdog_channel_name">Reboot &amp; OTA Watchdog</string>
+    <string name="watchdog_channel_desc">Alerts when a reboot or Android update resets PixelPatcher CarrierConfig overrides</string>
+    <string name="watchdog_notif_restored_title">PixelPatcher restored IMS profile</string>
+    <string name="watchdog_notif_restored_body">Automatically re-applied presets for %1$d SIM card(s) after reboot/OTA.</string>
+    <string name="watchdog_notif_ota_title">Android update detected</string>
+    <string name="watchdog_notif_reboot_title">IMS patch needs re-applying</string>
+    <string name="watchdog_notif_action_body">Open PixelPatcher and tap Restore to re-enable VoLTE, VoWiFi, and 5G.</string>
+    <string name="watchdog_banner_ota_title">System OTA update detected</string>
+    <string name="watchdog_banner_ota_body">Build fingerprint changed. Tap below to re-apply IMS &amp; APN presets for %1$d SIM(s).</string>
+    <string name="watchdog_banner_reboot_title">Patch cleared after reboot</string>
+    <string name="watchdog_banner_reboot_body">Android cleared temporary CarrierConfig overrides on %1$d SIM(s). Restore in one tap.</string>
+    <string name="watchdog_banner_restore_action">Restore Now</string>
+    <string name="watchdog_banner_dismiss">Dismiss</string>
+
+    <!-- Expert Mode: CarrierConfig Editor & Radio Log Viewer -->
+    <string name="expert_filter_all">All</string>
+    <string name="expert_cc_editor_title">CarrierConfig Editor</string>
+    <string name="expert_cc_editor_entry_desc">Search, inspect, and override any AOSP CarrierConfig key per SIM</string>
+    <string name="expert_cc_editor_stats">%1$d keys • %2$d overridden</string>
+    <string name="expert_cc_search_hint">Search key or value (e.g. volte, nr, wfc)...</string>
+    <string name="expert_cc_filter_overridden">Overridden</string>
+    <string name="expert_cc_filter_ims">IMS / VoLTE</string>
+    <string name="expert_cc_filter_5g">5G / NR</string>
+    <string name="expert_cc_filter_wfc">Wi-Fi / WFC</string>
+    <string name="expert_cc_empty">No CarrierConfig keys match your filter. Connect Shizuku and tap refresh.</string>
+    <string name="expert_cc_add_key">Add Key</string>
+    <string name="expert_cc_overridden_badge">Override</string>
+    <string name="expert_cc_stock_value">Stock: %1$s</string>
+    <string name="expert_cc_add_dialog_title">Add CarrierConfig Override</string>
+    <string name="expert_cc_edit_dialog_title">Edit CarrierConfig Key</string>
+    <string name="expert_cc_key_label">Key name</string>
+    <string name="expert_cc_value_label">Value</string>
+    <string name="expert_cc_revert_key">Revert key to stock</string>
+
+    <string name="expert_radio_log_title">Live Radio Log</string>
+    <string name="expert_radio_log_entry_desc">Filtered logcat -b radio for IMS, SIP, PDN &amp; IWLAN with automatic PII masking</string>
+    <string name="expert_radio_log_stats">%1$d shown of %2$d lines</string>
+    <string name="expert_radio_search_hint">Filter radio log (e.g. SIP, 403, P-CSCF)...</string>
+    <string name="expert_radio_filter_errors">Errors</string>
+    <string name="expert_radio_auto_refresh">Auto (3s)</string>
+    <string name="expert_radio_pii_badge">PII Masked</string>
+    <string name="expert_radio_empty">No matching radio log lines yet. Connect Shizuku or relax filters.</string>
+    <string name="expert_radio_log_copied">Redacted radio log copied to clipboard</string>
+
+    <!-- ViewModel Snackbars & Operation Messages -->
+    <string name="msg_patch_full_done">%1$s: IMS &amp; APN configured</string>
+    <string name="msg_patch_ims_done">%1$s: CarrierConfig applied</string>
+    <string name="msg_patch_apn_done">%1$s: IMS &amp; XCAP APNs updated</string>
+    <string name="msg_patch_reset_done">%1$s: reset to stock</string>
+    <string name="msg_patch_failed">Patch failed</string>
+    <string name="msg_feature_update_failed">Feature update failed</string>
+    <string name="msg_sip_ua_update_failed">SIP User-Agent update failed</string>
+    <string name="msg_ims_restarting_title">Restarting IMS</string>
+    <string name="msg_ims_restarting_detail">Refreshing modem IMS registration...</string>
+    <string name="msg_ims_restarted">IMS stack restarted</string>
+    <string name="msg_ims_restart_failed">IMS restart failed</string>
+    <string name="msg_sim_read_failed">Unable to read SIM state</string>
+    <string name="msg_watchdog_restoring_detail">Restoring CarrierConfig &amp; IMS APN profiles...</string>
+    <string name="msg_watchdog_restored">Watchdog restored %1$d SIM profile(s)</string>
+    <string name="msg_watchdog_restore_failed">Watchdog restore failed</string>
+
+    <string name="msg_apn_repaired">IMS &amp; XCAP APNs configured (JSON backup saved)</string>
+    <string name="msg_apn_repair_failed">APN repair failed</string>
+    <string name="msg_apn_restored">Original APNs restored from backup</string>
+    <string name="msg_apn_restore_failed">Backup restore failed</string>
+    <string name="msg_apn_saved">APN "%1$s" saved</string>
+    <string name="msg_apn_save_failed">Failed to save APN</string>
+    <string name="msg_refresh_failed">Refresh failed</string>
+
+    <string name="msg_reset_all_done">All SIMs reset to stock configuration</string>
+    <string name="msg_reset_all_failed">Reset failed</string>
+    <string name="msg_diag_error_headline">Diagnostics error</string>
+    <string name="msg_diag_error_action">Reconnect Shizuku in Settings and repeat Live Test.</string>
+    <string name="msg_cc_overrides_cleared">CarrierConfig overrides cleared</string>
+    <string name="msg_cc_nested_bundle_hint">Nested PersistableBundle keys are edited via feature toggles</string>
+</resources>

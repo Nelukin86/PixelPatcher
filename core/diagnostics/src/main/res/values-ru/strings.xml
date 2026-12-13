@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Этапы Живого теста -->
+    <string name="diag_stage_waiting">Ожидание...</string>
+    <string name="diag_bridge_disconnected_headline">Системный мост Shizuku не подключён</string>
+    <string name="diag_bridge_disconnected_explanation">Для чтения dumpsys и logcat -b radio требуется активный доступ Shizuku / Sui (UID 2000).</string>
+    <string name="diag_bridge_disconnected_action">Откройте «Настройки» → «Слой привилегий», запустите Shizuku и выдайте разрешение PixelPatcher.</string>
+    <string name="diag_bridge_disconnected_stage">PrivilegeBridge не подключён</string>
+
+    <string name="diag_stage1_running">Читаем dumpsys carrier_config и dumpsys isub...</string>
+    <string name="diag_stage1_profile_override">активны overrides</string>
+    <string name="diag_stage1_profile_stock">стоковый профиль</string>
+    <string name="diag_stage1_slot_detail">slotIndex=%1$d, subId=%2$d (%3$s)</string>
+    <string name="diag_stage1_summary_enabled">VoLTE=%1$s, VoWiFi=%2$s (%3$s)</string>
+    <string name="diag_stage1_tag_patched">патч активен</string>
+    <string name="diag_stage1_tag_native">нативно</string>
+    <string name="diag_stage1_summary_disabled">VoLTE отключён в CarrierConfig (carrier_volte_available_bool=false)</string>
+    <string name="diag_stage1_error_prefix">Этап 1 (CarrierConfig): %1$s</string>
+
+    <string name="diag_stage2_running">Проверяем ImsResolver, ImsService и системные тумблеры...</string>
+    <string name="diag_stage2_service_not_found">не найден</string>
+    <string name="diag_stage2_service_detail">ImsService: %1$s (bound=%2$s)</string>
+    <string name="diag_stage2_mmtel_detail">MMTEL Feature: %1$s</string>
+    <string name="diag_stage2_toggles_detail">Тумблеры SIM: 4G/VoLTE=%1$s, VoWiFi=%2$s, VoIMS Opt-In=%3$s</string>
+    <string name="diag_stage2_summary_ready">ImsService привязан (%1$s), MMTEL READY</string>
+    <string name="diag_stage2_summary_bound_not_ready">ImsService привязан, но MMTEL ещё не READY</string>
+    <string name="diag_stage2_summary_unbound">ImsService не привязан для слота %1$d</string>
+    <string name="diag_stage2_error_prefix">Этап 2 (Стек IMS): %1$s</string>
+    <string name="diag_stage2_caps_live">MmTelCapabilities (live): Voice=%1$s, Video=%2$s, UT=%3$s, SMS=%4$s</string>
+
+    <!-- Фаза A: VoWiFi (IWLAN) -->
+    <string name="diag_phase_a_running">Проверяем VoWiFi (IWLAN) в режиме приоритета Wi-Fi...</string>
+    <string name="diag_phase_a_skipped_summary">Пропущено — Wi-Fi не подключён</string>
+    <string name="diag_phase_a_skipped_detail">Подключитесь к Wi-Fi, чтобы дополнительно проверить Фазу A (VoWiFi / IWLAN).</string>
+    <string name="diag_phase_a_wfc_switched">Установлено wfc_ims_enabled=1, wfc_ims_mode=2 (приоритет Wi-Fi; Wi-Fi не отключался)</string>
+    <string name="diag_phase_a_pdn_detail">IWLAN IMS PDN: %1$s (%2$s/%3$s, iface=%4$s, fail=%5$s)</string>
+    <string name="diag_phase_a_pdn_absent">IWLAN IMS PDN: не поднят</string>
+    <string name="diag_phase_a_sip_ok">IWLAN SIP / IMS: зарегистрирован (%1$s)</string>
+    <string name="diag_phase_a_sip_fail">IWLAN SIP / IMS: нет регистрации (%1$s)</string>
+    <string name="diag_phase_a_summary_ok">VoWiFi зарегистрирован (%1$s)</string>
+    <string name="diag_phase_a_summary_epdg">Ошибка VoWiFi: сбой ePDG / IPSec Wi-Fi туннеля</string>
+    <string name="diag_phase_a_summary_sip">VoWiFi отклонён: SIP %1$d %2$s</string>
+    <string name="diag_phase_a_summary_pdn_fail">Сбой IWLAN PDN для VoWiFi: %1$s</string>
+    <string name="diag_phase_a_summary_not_reg">Регистрация VoWiFi по IWLAN не завершена</string>
+    <string name="diag_phase_a_error_prefix">Фаза A (VoWiFi): %1$s</string>
+
+    <!-- Фаза B: VoLTE (WWAN / 4G) -->
+    <string name="diag_phase_b_isolating">Корректно закрываем IWLAN перед проверкой сотового VoLTE...</string>
+    <string name="diag_phase_b_running_airplane">Переключаем авиарежим (4 сек) и проверяем сотовый VoLTE (WWAN)...</string>
+    <string name="diag_phase_b_running_passive">Проверяем сотовый VoLTE (WWAN / 4G) без отключения Wi-Fi...</string>
+    <string name="diag_phase_b_isolated_note">Буфер radio-лога изолирован после закрытия IWLAN (wfc_ims_enabled=0)</string>
+    <string name="diag_phase_b_pdn_detail">WWAN IMS PDN: %1$s (%2$s/%3$s, iface=%4$s, fail=%5$s)</string>
+    <string name="diag_phase_b_pdn_absent">WWAN IMS PDN: не поднят (активных PDN: %1$d)</string>
+    <string name="diag_phase_b_sip_ok">WWAN SIP / IMS: зарегистрирован (%1$s)</string>
+    <string name="diag_phase_b_sip_fail">WWAN SIP / IMS: нет регистрации (%1$s)</string>
+    <string name="diag_phase_b_summary_ok">VoLTE зарегистрирован (%1$s)</string>
+    <string name="diag_phase_b_summary_sip">VoLTE отклонён: SIP %1$d %2$s</string>
+    <string name="diag_phase_b_summary_pdn_fail">Сотовый IMS PDN отклонён: %1$s</string>
+    <string name="diag_phase_b_summary_no_apn">Отсутствует валидный IMS APN в telephony.db</string>
+    <string name="diag_phase_b_summary_not_reg">VoLTE не зарегистрирован (%1$s, VoPS=%2$s)</string>
+    <string name="diag_phase_b_error_prefix">Фаза B (VoLTE): %1$s</string>
+
+    <!-- Общие детали PDN / SIP -->
+    <string name="diag_stage3_network_detail">Сеть: voice=%1$s, data=%2$s (%3$s)</string>
+    <string name="diag_stage3_vops_supported">VoPS на базовой станции: поддерживается (mVopsSupport=2)</string>
+    <string name="diag_stage3_vops_unsupported">VoPS на базовой станции: НЕ поддерживается (mVopsSupport=1)</string>
+    <string name="diag_stage3_apn_present">IMS APN в telephony.db: найден</string>
+    <string name="diag_stage3_apn_missing">IMS APN в telephony.db: отсутствует</string>
+    <string name="diag_stage3_fail_causes">DataFailCause в radio-логе: %1$s</string>
+    <string name="diag_stage3_fail_causes_historical">Исторический DataFailCause в буфере radio (не влияет — активный IMS PDN подключён): %1$s</string>
+    <string name="diag_stage4_not_in_buffer">не зафиксировано в окне фазы</string>
+    <string name="diag_stage4_sip_detail">Последний SIP-код: %1$d %2$s</string>
+    <string name="diag_stage4_reason_detail">ImsReasonInfo: %1$s (%2$s)</string>
+    <string name="diag_stage4_epdg_detail">Обнаружены ошибки ePDG / IPSec / IWLAN туннеля</string>
+
+    <string name="diag_stage_failed_summary">Ошибка этапа: %1$s</string>
+    <string name="diag_ipc_interrupted_headline">Диагностика прервана из-за сбоя IPC</string>
+    <string name="diag_ipc_interrupted_explanation">Во время чтения системных логов возникли ошибки: %1$s.</string>
+    <string name="diag_ipc_interrupted_action">Переподключите Shizuku в «Настройках» и повторите «Живой тест».</string>
+    <string name="diag_unexpected_headline">Сбой выполнения «Живого теста»</string>
+    <string name="diag_unexpected_explanation">Неожиданная ошибка диагностики (процесс защищён от вылета): %1$s</string>
+    <string name="diag_unexpected_action">Проверьте подключение Shizuku в «Настройках» и повторите тест.</string>
+
+    <!-- Матрица вердиктов 2×2 (технические коды выносятся чипом под заголовком) -->
+    <string name="verdict_matrix_both_ok_headline">VoLTE и VoWiFi работают штатно</string>
+    <string name="verdict_matrix_both_ok_explanation">В сети %1$s успешно работают и сотовый VoLTE (WWAN), и звонки по Wi-Fi (IWLAN). Даже если на Pixel скрыт значок VoLTE в статус-баре, вызовы всё равно идут через 4G/5G и Wi-Fi.</string>
+    <string name="verdict_matrix_both_ok_action">Дополнительных действий не требуется — исходные настройки VoWiFi восстановлены.</string>
+
+    <string name="verdict_matrix_vowifi_ok_volte_blocked_headline">VoWiFi работает, но оператор блокирует сотовый VoLTE</string>
+    <string name="verdict_matrix_vowifi_ok_volte_blocked_explanation">Телефон и услуга IMS на номере работают (это подтвердил VoWiFi), но %1$s отклоняет именно сотовый LTE ims PDN (%2$s).</string>
+    <string name="verdict_matrix_vowifi_ok_volte_blocked_action">Запросите у поддержки %1$s репровижининг VoLTE для вашей SIM (часто помогает выключить и снова включить опцию в приложении оператора). При SIP 403 также попробуйте профиль SIP User-Agent (Shannon S26).</string>
+    <string name="verdict_matrix_vowifi_ok_volte_generic_explanation">Телефон и услуга IMS на номере работают (подтверждено по VoWiFi), но сотовый LTE VoLTE не поднял IMS PDN или не завершил SIP-регистрацию в сети %1$s.</string>
+    <string name="verdict_matrix_vowifi_ok_volte_generic_action_no_cycle">Включите «Короткий авиарежим (4 сек)» и повторите тест для сброса кэша отказов модема либо запросите репровижининг VoLTE у поддержки %1$s.</string>
+    <string name="verdict_matrix_vowifi_ok_volte_generic_action_cycled">Запросите репровижининг VoLTE у поддержки %1$s или проверьте параметры IMS APN (LTE|IWLAN|NR + IPV4V6) на вкладке «APN».</string>
+    <string name="verdict_matrix_vowifi_ok_volte_novops_headline">VoWiFi работает, но текущая сота без VoLTE</string>
+    <string name="verdict_matrix_vowifi_ok_volte_apn_headline">VoWiFi работает, но нужно починить сотовый IMS APN</string>
+
+    <string name="verdict_matrix_vowifi_fail_volte_ok_headline">Сотовый VoLTE работает — проблема с VoWiFi</string>
+    <string name="verdict_matrix_vowifi_fail_volte_ok_explanation">Сотовый VoLTE (WWAN) в сети %1$s работает штатно, но регистрация VoWiFi (IWLAN) не прошла. Обычно роутер или провайдер блокирует IPSec (UDP 500/4500) либо истёк таймаут ePDG.</string>
+    <string name="verdict_matrix_vowifi_fail_volte_ok_sip403_explanation">Сотовый VoLTE (WWAN) в сети %1$s работает, но оператор отклонил регистрацию VoWiFi с кодом SIP %2$d — проверьте, включена ли услуга VoWiFi на тарифе.</string>
+    <string name="verdict_matrix_vowifi_fail_volte_ok_action">Проверьте работу на другом Wi-Fi, убедитесь что роутер/провайдер пропускает IPSec (UDP 500 и 4500), отключите VPN / Private DNS на время теста и проверьте SIP MSS (1350).</string>
+
+    <string name="verdict_matrix_vowifi_skip_volte_ok_headline">Сотовый VoLTE работает штатно</string>
+    <string name="verdict_matrix_vowifi_skip_volte_ok_explanation">Сотовый VoLTE (WWAN) успешно зарегистрирован в сети %1$s. Даже если на Pixel скрыт значок VoLTE в статус-баре, звонки идут через 4G/5G. Проверка VoWiFi пропущена, так как Wi-Fi не подключён.</string>
+    <string name="verdict_matrix_vowifi_skip_volte_ok_action">Подключитесь к Wi-Fi и повторите тест, чтобы дополнительно проверить звонки по Wi-Fi (VoWiFi).</string>
+
+    <!-- Первопричина по самому раннему слою (оба транспорта не прошли) -->
+    <string name="verdict_regional_block_headline">Региональное ограничение Pixel</string>
+    <string name="verdict_regional_block_explanation">На этой SIM (%1$s, %2$s) флаги VoLTE и VoWiFi отключены в CarrierConfig, поэтому модем не запускает регистрацию IMS.</string>
+    <string name="verdict_regional_block_action">Перейдите на «Обзор» и нажмите «Настроить связь в 1 тап» — PixelPatcher применит пресет оператора и сохранит бэкап APN.</string>
+
+    <string name="verdict_sip_rejected_headline">Оператор отклоняет регистрацию IMS</string>
+    <string name="verdict_sip_rejected_explanation">Телефон передал корректный SIP REGISTER в сеть %1$s, но сервер оператора вернул SIP %2$d. Обычно услуга VoLTE/VoWiFi не подключена на тарифе или оператор фильтрует Pixel по SIP User-Agent.</string>
+    <string name="verdict_sip_rejected_action">1) Проверьте, подключены ли VoLTE и VoWiFi в приложении или поддержке оператора. 2) Включите «Режим эксперта» и попробуйте профиль SIP User-Agent (Shannon / Samsung S26).</string>
+
+    <string name="verdict_pdn_rejected_headline">Оператор отклонил IMS PDN</string>
+    <string name="verdict_pdn_rejected_explanation">Телефон и IMS APN настроены корректно, но ядро сети %1$s отказало в открытии IMS-канала с кодом %2$s.</string>
+    <string name="verdict_pdn_rejected_action">Обратитесь в поддержку оператора, чтобы активировать услугу VoLTE/IMS на вашей SIM-карте (часто достаточно переподключить опцию в личном кабинете).</string>
+
+    <string name="verdict_timeout_headline">Нет ответа от IMS или ошибка Wi-Fi туннеля</string>
+    <string name="verdict_timeout_explanation">Запрос регистрации истёк по таймауту (SIP %1$d) либо не поднялся IPSec/ePDG туннель для VoWiFi.</string>
+    <string name="verdict_timeout_action">Проверьте работу на другом Wi-Fi (порты UDP 500 и 4500), отключите VPN/Private DNS на время теста или проверьте VoWiFi SIP MSS (1350).</string>
+
+    <string name="verdict_apn_issue_headline">Проблема в параметрах IMS APN</string>
+    <string name="verdict_apn_issue_explanation">Не удалось поднять IMS PDN для %1$s: отсутствует валидная запись APN типа ims или не совпадает протокол/маска (IPV4V6, LTE|IWLAN|NR).</string>
+    <string name="verdict_apn_issue_action">Откройте вкладку «APN» и нажмите «Починить APN» — PixelPatcher сохранит JSON-бэкап и добавит корректный IMS/XCAP APN.</string>
+
+    <string name="verdict_server_5xx_headline">Временный сбой IMS-сервера оператора</string>
+    <string name="verdict_server_5xx_explanation">Сервер IMS сети %1$s ответил внутренней ошибкой SIP %2$d.</string>
+    <string name="verdict_server_5xx_action">Повторите проверку через несколько минут или выполните «Мягкий перезапуск IMS» на экране «Обзор».</string>
+
+    <string name="verdict_stack_unready_headline">Стек IMS не готов</string>
+    <string name="verdict_stack_unready_explanation">Системная служба ImsService не привязана или находится в состоянии UNAVAILABLE для этого слота.</string>
+    <string name="verdict_stack_unready_action">Выполните «Мягкий перезапуск IMS» (или перезагрузите телефон) и повторите «Живой тест».</string>
+
+    <string name="verdict_no_vops_headline">Базовая станция не поддерживает VoLTE</string>
+    <string name="verdict_no_vops_explanation">Телефон настроен верно, но текущая сота LTE (%1$s) сообщает mVopsSupport=1 (Voice over PS не поддерживается в этой зоне).</string>
+    <string name="verdict_no_vops_action">Проверьте VoLTE в другой локации LTE/5G или протестируйте звонки по Wi-Fi (VoWiFi).</string>
+
+    <string name="verdict_incomplete_headline">Настройки верны, но IMS ещё не активен</string>
+    <string name="verdict_incomplete_pdn_up">поднят</string>
+    <string name="verdict_incomplete_pdn_down">не активен</string>
+    <string name="verdict_incomplete_explanation">CarrierConfig и ImsService готовы, но ни VoLTE, ни VoWiFi не получили SIP 200 OK (сотовый IMS PDN: %1$s).</string>
+    <string name="verdict_incomplete_action_cycled">Попробуйте переприменить профиль APN (LTE|IWLAN|NR + MTU 1420), проверьте опцию VoLTE у оператора или включите профиль SIP User-Agent (Shannon S26).</string>
+    <string name="verdict_incomplete_action_no_cycle">Включите переключатель «Короткий авиарежим (4 сек)» выше и повторите тест, чтобы сбросить кэш отказов модема и перехватить свежий цикл PDN и SIP REGISTER.</string>
+</resources>

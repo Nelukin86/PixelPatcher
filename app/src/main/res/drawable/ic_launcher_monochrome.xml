@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!--
+        Android 14-17 Monet Themed Icon monochrome layer.
+        Identical 3:4 SIM silhouette with crisp evenOdd cutouts for the 6-element
+        Material Symbols sim_card contact pattern + two signal arcs inside the 66dp safe zone.
+    -->
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M37.2,36.5 H50.9 Q52,36.5 52.8,37.3 L63.2,47.7 Q64,48.5 64,49.6 V73.3 A4.2,4.2 0 0,1 59.8,77.5 H37.2 A4.2,4.2 0 0,1 33,73.3 V40.7 A4.2,4.2 0 0,1 37.2,36.5 Z M39.7,54 A1.8,1.8 0 0,1 43.3,54 V62 A1.8,1.8 0 0,1 39.7,62 Z M39.7,69 A1.8,1.8 0 1,0 43.3,69 A1.8,1.8 0 1,0 39.7,69 Z M46.7,54 A1.8,1.8 0 1,0 50.3,54 A1.8,1.8 0 1,0 46.7,54 Z M46.7,61 A1.8,1.8 0 0,1 50.3,61 V69 A1.8,1.8 0 0,1 46.7,69 Z M53.7,54 A1.8,1.8 0 0,1 57.3,54 V62 A1.8,1.8 0 0,1 53.7,62 Z M53.7,69 A1.8,1.8 0 1,0 57.3,69 A1.8,1.8 0 1,0 53.7,69 Z" />
+
+    <!-- Inner signal arc -->
+    <path
+        android:pathData="M56.5,34.5 A9.5,9.5 0 0,1 66,44"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.0" />
+
+    <!-- Outer signal arc -->
+    <path
+        android:pathData="M56.5,28 A16,16 0 0,1 72.5,44"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.0" />
+</vector>

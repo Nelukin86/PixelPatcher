@@ -1,0 +1,43 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+**/build/
+**/outputs/
+
+# Local environment & IDE files
+local.properties
+*.iml
+.idea/
+.vscode/
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys, keystores & release secrets (NEVER commit)
+keystore/
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*.crt
+
+# Compiled Android binaries (publish via GitHub Releases)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Debug dumps, logs & OS artifacts
+*.hprof
+*.log
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
